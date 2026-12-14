@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Sundial
 
-## Getting Started
+Marketing website for Sundial Lands, a land-selling business. It has a landing page, an about page, a contact page, a property evaluation page and a blog powered by Sanity.
 
-First, run the development server:
+## Pages
+
+- Home: hero form (state, county, APN) that opens the evaluate page, plus how it works, stats, FAQ and newsletter sections
+- About and Contact
+- Evaluate: a property evaluation form with a US state and county selector
+- Blog: posts, categories and authors stored in Sanity and rendered with Portable Text
+- `/studio`: the Sanity Studio embedded in the app for editing blog content
+
+The evaluate and contact forms are front-end only. They are not connected to a backend or an email service yet.
+
+## Tech stack
+
+Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, Radix UI, Embla Carousel, Sanity (`next-sanity`).
+
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/fabwaseem/sundial.git
+cd sundial
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `/studio` to edit blog content once the Sanity variables below are set.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+| Name | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Sanity project ID |
+| `NEXT_PUBLIC_SANITY_DATASET` | Sanity dataset name |
+| `NEXT_PUBLIC_SANITY_API_VERSION` | Sanity API version date |
 
-## Learn More
+## Deploy
 
-To learn more about Next.js, take a look at the following resources:
+Deploy as a standard Next.js app (Vercel works well) with the Sanity variables set.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Built by [Waseem Anjum](https://fabwaseem.com).
